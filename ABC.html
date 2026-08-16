@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أمنية ممدوح | Omneya Mamdouh - Veil Designer</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Dark Theme (Default) */
+            --bg-color: #0b0b0b;
+            --card-bg: #141414;
+            --card-border: #262626;
+            --accent-color: #e5a93c;
+            --text-color: #f1f1f1;
+            --text-muted: #8c8c8c;
+            --input-bg: #1c1c1c;
+            --input-border: #333333;
+            --discount-color: #e74c3c;
+            --header-bg: rgba(11, 11, 11, 0.95);
+            --invoice-bg: #0f0f0f;
+            --footer-bg: #080808;
+        }
+
+        /* Light Theme Options */
+        body.light-theme {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --card-border: #e0e0e0;
+            --accent-color: #d49319;
+            --text-color: #111111;
+            --text-muted: #666666;
+            --input-bg: #f0f0f0;
+            --input-border: #cccccc;
+            --discount-color: #d9534f;
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --invoice-bg: #f1f1f1;
+            --footer-bg: #e9ecef;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* --- Circular Theme Toggle Button --- */
+        .theme-toggle-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1px solid var(--accent-color);
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 101;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.08);
+            background: var(--accent-color);
+        }
+
+        /* --- Floating WhatsApp Button --- */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        .floating-whatsapp svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+        /* --- Splash Screen --- */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #000000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .splash-logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-transform: uppercase;
+            text-align: center;
+            animation: fadeInZoom 1.5s ease-in-out forwards;
+        }
+
+        .splash-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            letter-spacing: 4px;
+            margin-top: 8px;
+            text-transform: uppercase;
+            animation: fadeInZoom 1.8s ease-in-out forwards;
+        }
+
+        @keyframes fadeInZoom {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--header-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--card-border);
+            backdrop-filter: blur(5px);
+            transition: background-color 0.4s ease;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .brand-title {
+            text-align: center;
+        }
+
+        .brand-title h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand-title span {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            letter-spacing: 3px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-color);
+            padding: 8px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+        }
+
+        /* --- Works Gallery --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            overflow: hidden;
+            height: 380px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- Packages Grid --- */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .package-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 30px 20px;
+            text-align: right;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+        }
+
+        .package-card.popular {
+            border-color: var(--accent-color);
+        }
+
+        .badge-container {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+        }
+
+        .popular-badge {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 12px;
+            border-radius: 12px;
+        }
+
+        .discount-badge {
+            background-color: var(--discount-color);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 12px;
+        }
+
+        .package-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 25px;
+            padding-right: 0;
+        }
+
+        .package-features li {
+            margin-bottom: 10px;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            position: relative;
+            padding-right: 18px;
+        }
+
+        .package-features li::before {
+            content: "•";
+            color: var(--accent-color);
+            position: absolute;
+            right: 0;
+            font-weight: bold;
+        }
+
+        /* --- Booking Form --- */
+        .booking-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 30px;
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+        }
+
+        .form-section-title {
+            font-size: 1.05rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--card-border);
+            font-weight: 700;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select {
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text-color);
+            padding: 10px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s ease, background-color 0.4s ease, color 0.4s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--accent-color);
+        }
+
+        /* Summary Box */
+        .invoice-box {
+            background-color: var(--invoice-bg);
+            border: 1px dashed var(--accent-color);
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            transition: background-color 0.4s ease;
+        }
+
+        .invoice-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .invoice-row.total {
+            border-top: 1px solid var(--card-border);
+            padding-top: 10px;
+            margin-top: 10px;
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Terms & Notes Box */
+        .terms-box {
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            transition: background-color 0.4s ease;
+        }
+
+        .terms-box h4 {
+            color: var(--text-color);
+            margin-bottom: 8px;
+        }
+
+        .terms-box ul {
+            padding-right: 18px;
+            margin-bottom: 12px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            margin-top: 10px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: #25d366;
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, opacity 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submit-btn:disabled {
+            background-color: #444444;
+            color: #888888;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background-color: #1eb956;
+        }
+
+        /* --- Footer --- */
+        footer {
+            border-top: 1px solid var(--card-border);
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            background-color: var(--footer-bg);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: background-color 0.4s ease;
+        }
+
+        footer strong {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/201069171017" target="_blank" class="floating-whatsapp" title="تواصل معنا عبر الواتساب">
+        <svg viewBox="0 0 32 32">
+            <path d="M16 2a13.94 13.94 0 0 0-12 21.03L2 30l7.17-1.88A13.94 13.94 0 1 0 16 2zm0 25.5a11.5 11.5 0 0 1-5.87-1.6l-.42-.25-4.36 1.14 1.16-4.25-.27-.44A11.52 11.52 0 1 1 16 27.5zm6.32-8.58c-.35-.18-2.06-1.02-2.38-1.13s-.55-.18-.78.18-.9 1.13-1.1 1.36-.4.26-.75.09a9.49 9.49 0 0 1-2.79-1.72 10.43 10.43 0 0 1-1.93-2.4c-.21-.35 0-.54.17-.71s.35-.41.53-.61.23-.35.35-.59.06-.44-.03-.62-.78-1.88-1.07-2.57c-.28-.67-.57-.58-.78-.59h-.67a1.28 1.28 0 0 0-.93.43 3.91 3.91 0 0 0-1.22 2.91 6.81 6.81 0 0 0 1.43 3.61c.18.23 2.47 3.77 6 5.29a14.12 14.12 0 0 0 2 .74 4.8 4.8 0 0 0 2.21.14 3.62 3.62 0 0 0 2.37-1.67 2.94 2.94 0 0 0 .21-1.67c-.08-.14-.31-.22-.66-.4z"/>
+        </svg>
+    </a>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-logo">OMNIA MAMDOUH</div>
+        <div class="splash-subtitle">Veil Designer</div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <!-- Circular Theme Toggle Button -->
+            <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn" title="تغيير الثيم">
+                ☀️
+            </button>
+
+            <div class="brand-title">
+                <h1>OMNIA MAMDOUH</h1>
+                <span>Veil Designer</span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" onclick="switchTab(event, 'work')">معرض الأعمال</button>
+                <button class="nav-btn" onclick="switchTab(event, 'pricing')">الباقات</button>
+                <button class="nav-btn" onclick="switchTab(event, 'booking')">حجز ميعاد</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- TAB 1: WORK GALLERY -->
+        <section id="work" class="tab-content active">
+            <div class="section-header">
+                
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="C:\Users\Elnour Tech\Downloads\صور تبع امنيه في الويبسايت\لقطة شاشة 2026-08-15 224726.jpg" alt="Veil Design 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\Elnour Tech\Downloads\صور تبع امنيه في الويبسايت\veil-4.jpg" alt="Veil Design 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\Elnour Tech\Downloads\صور تبع امنيه في الويبسايت\لقطة شاشة 2026-08-15 224515.jpg" alt="Veil Design 3">
+                </div>
+                                <div class="gallery-item">
+                    <img src="C:\Users\Elnour Tech\Downloads\صور تبع امنيه في الويبسايت\veil-1.jpg" alt="Veil Design 4">
+                </div>
+                            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="C:\Users\Elnour Tech\Downloads\صور تبع امنيه في الويبسايت\veil-9.jpg" alt="Veil Design 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\Elnour Tech\Downloads\صور تبع امنيه في الويبسايت\لقطة شاشة 2026-08-15 224751.jpg" alt="Veil Design 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\Elnour Tech\Downloads\صور تبع امنيه في الويبسايت\veil-11.jpg" alt="Veil Design 3">
+                </div>
+                                <div class="gallery-item">
+                    <img src="C:\Users\Elnour Tech\Downloads\صور تبع امنيه في الويبسايت\veil-3.jpg" alt="Veil Design 4">
+                </div>
+                            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="C:\Users\Elnour Tech\Downloads\صور تبع امنيه في الويبسايت\veil-2.jpg" alt="Veil Design 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\Elnour Tech\Downloads\صور تبع امنيه في الويبسايت\veil-4.jpg" alt="Veil Design 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\Elnour Tech\Downloads\صور تبع امنيه في الويبسايت\veil-12.jpg" alt="Veil Design 3">
+                </div>
+                                <div class="gallery-item">
+                    <img src="C:\Users\Elnour Tech\Downloads\صور تبع امنيه في الويبسايت\veil-9.jpg" alt="Veil Design 4">
+                </div>
+
+             
+            </div>
+        </section>
+
+        <!-- TAB 2: PACKAGES -->
+        <section id="pricing" class="tab-content">
+            <div class="section-header">
+                <h2>تفاصيل الباقات والخدمات</h2>
+            </div>
+            <div class="packages-grid">
+
+                <div class="package-card popular">
+                    <div class="badge-container">
+                        <span class="popular-badge">الأكثر طلباً</span>
+                        
+                    </div>
+                    <div>
+                        <div class="package-title">باقة الـ VIP الشاملة</div>
+                        <ul class="package-features">
+                            <li>تشمل (زفاف + سواريه + حنة)</li>
+                            <li>تركيب الاكسسوارات الكاملة (تاج - حلق - هيربيس)</li>
+                            <li>تثبيت خاص عالي الجودة يدوم طوال المناسبة</li>
+                        </ul>
+                    </div>
+                    <button class="nav-btn active" onclick="selectPackageAndBook('vip')">حجز الباقة</button>
+                </div>
+
+                <div class="package-card">
+                    <div>
+                        <div class="package-title">باقة الزفاف (حجاب كامل)</div>
+                        <ul class="package-features">
+                            <li>ماتريال كاملة عالية الجودة</li>
+                            <li>شامل تركيب الاكسسوارات (تاج - حلق - هيربيس)</li>
+                        </ul>
+                    </div>
+                    <button class="nav-btn" onclick="selectPackageAndBook('wedding_full')">حجز الباقة</button>
+                </div>
+
+                <div class="package-card">
+                    
+                    <div>
+                        <div class="package-title">باقة الزفاف (نص حجاب)</div>
+                        <ul class="package-features">
+                            <li>ماتريال كاملة + شغل شعر احترافي</li>
+                            <li>شامل تركيب الاكسسوارات (تاج - حلق - هيربيس)</li>
+                        </ul>
+                    </div>
+                    <button class="nav-btn" onclick="selectPackageAndBook('wedding_half')">حجز الباقة</button>
+                </div>
+
+                <div class="package-card">
+                    <div>
+                        <div class="package-title">باقة (خطوبة / حنة / كتب كتاب) - حجاب كامل</div>
+                        <ul class="package-features">
+                            <li>ماتريال (بدون طرحة العروسة)</li>
+                            <li>شامل تركيب الاكسسوارات (تاج - حلق - هيربيس)</li>
+                        </ul>
+                    </div>
+                    <button class="nav-btn" onclick="selectPackageAndBook('eng_full')">حجز الباقة</button>
+                </div>
+
+                <div class="package-card">
+                    <div>
+                        <div class="package-title">باقة الخطوبة (نص حجاب)</div>
+                        <ul class="package-features">
+                            <li>نص حجاب + ماتريال (بدون طرحة عروسة)</li>
+                            <li>شامل شغل الشعر والاكسسوارات</li>
+                        </ul>
+                    </div>
+                    <button class="nav-btn" onclick="selectPackageAndBook('eng_half')">حجز الباقة</button>
+                </div>
+
+                <div class="package-card">
+                    <div>
+                        <div class="package-title">باقة سواريه (حجاب كامل)</div>
+                        <ul class="package-features">
+                            <li>ماتريال بدون طرحة + بندانة فقط</li>
+                            <li>متاح في الأقصر فقط مع ترانسفير مجاني</li>
+                        </ul>
+                    </div>
+                    <button class="nav-btn" onclick="selectPackageAndBook('soiree_full')">حجز الباقة</button>
+                </div>
+
+                <div class="package-card">
+                    <div>
+                        <div class="package-title">باقة سواريه (نص حجاب)</div>
+                        <ul class="package-features">
+                            <li>ماتريال بدون طرحة + بندانة + شغل شعر</li>
+                            <li>ترانسفير مجاني</li>
+                        </ul>
+                    </div>
+                    <button class="nav-btn" onclick="selectPackageAndBook('soiree_half')">حجز الباقة</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 3: BOOKING FORM -->
+        <section id="booking" class="tab-content">
+            <div class="section-header">
+                
+            </div>
+            <div class="booking-card">
+                <form id="bookingForm" onsubmit="sendToWhatsApp(event)">
+                    
+                    <!-- Date Selection -->
+                    <div class="form-section-title">1. تاريخ الموعد</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>تاريخ المناسبة *</label>
+                            <input type="date" id="eventDate" required onchange="updateDayName()">
+                        </div>
+                        <div class="form-group">
+                            <label>اليوم</label>
+                            <input type="text" id="eventDay" placeholder="سيتم تحديده تلقائياً" readonly>
+                        </div>
+                    </div>
+
+                    <!-- Location & City -->
+                    <div class="form-section-title">2. المدينة والمكان</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>المدينة / المحافظة *</label>
+                            <select id="citySelect" required onchange="calculateTotal()">
+                                <option value="" disabled selected>اختر المدينة...</option>
+                                <option value="qena">قنا</option>
+                                <option value="luxor">الأقصر</option>
+                                <option value="hurghada">الغردقة</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>مكان التحضير (الفندق / القاعة / المنزل) *</label>
+                            <input type="text" id="venue" placeholder="مثال:فندق الهلتون" required>
+                        </div>
+                    </div>
+
+                    <!-- Bride & Team Info -->
+                    <div class="form-section-title">3. بيانات العروسة وتفاصيل التجهيز</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>اسم العروسة بالكامل *</label>
+                            <input type="text" id="brideName" placeholder="  اسم العروسه" required>
+                        </div>
+                        <div class="form-group">
+                            <label>رقم الهاتف (واتساب) *</label>
+                            <input type="tel" id="bridePhone" placeholder="01xxxxxxxxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label>اختر الباقة المطلوبة *</label>
+                            <select id="packageSelect" required onchange="calculateTotal()">
+                                <option value="" disabled selected>اختر الباقة...</option>
+                                <option value="vip">باقة الـ VIP الشاملة</option>
+                                <option value="wedding_full">باقة الزفاف (حجاب كامل)</option>
+                                <option value="wedding_half">باقة الزفاف (نص حجاب)</option>
+                                <option value="eng_full">باقة (خطوبة/حنة/كتب كتاب) حجاب كامل</option>
+                                <option value="eng_half">باقة الخطوبة (نص حجاب)</option>
+                                <option value="soiree_full">باقة سواريه (حجاب كامل - الأقصر)</option>
+                                <option value="soiree_half">باقة سواريه (نص حجاب)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>اسم الميك أب آرتست (Makeup Artist)</label>
+                            <input type="text" id="makeupArtist" placeholder="اسم  الميك اب ">
+                        </div>
+                        <div class="form-group">
+                            <label>اسم المصور (Photographer)</label>
+                            <input type="text" id="photographer" placeholder="اسم المصور الفوتوغرافي">
+                        </div>
+                        <div class="form-group">
+                            <label>اسم الفيديوجرافي (Videographer)</label>
+                            <input type="text" id="videographer" placeholder="اسم مصور الفيديو">
+                        </div>
+                        <div class="form-group">
+                            <label>مكان الفستان</label>
+                            <input type="text" id="dressLocation" placeholder="اسم الاتيليه أو مكان استلام الفستان">
+                        </div>
+                        <div class="form-group">
+                            <label>مكان البوكيه</label>
+                            <input type="text" id="bouquetLocation" placeholder="اسم محل الزهور أو مكان البوكيه">
+                        </div>
+                    </div>
+
+                    <!-- Deposit Payment Section -->
+                    <div class="form-section-title">4. العربون التأكيدي</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>مبلغ العربون المدفوع (EGP) *</label>
+                            <input type="number" id="depositAmount" placeholder="أدخلي قيمة العربون المدفوع" required oninput="calculateTotal()">
+                        </div>
+                    </div>
+
+                    <!-- Cost Summary -->
+                    <div class="form-section-title">5. ملخص التكلفة الحالية</div>
+                    <div class="invoice-box">
+                        <div class="invoice-row">
+                            <span>سعر الباقة المختارة:</span>
+                            <span id="summaryPackagePrice">0 EGP</span>
+                        </div>
+                        <div class="invoice-row">
+                            <span>رسوم الترانسفير (الانتقالات):</span>
+                            <span id="summaryTransferPrice">0 EGP</span>
+                        </div>
+                        <div class="invoice-row">
+                            <span>خصم العربون المدفوع:</span>
+                            <span id="summaryDepositPrice" style="color: #e74c3c;">- 0 EGP</span>
+                        </div>
+                        <div class="invoice-row total">
+                            <span>المبلغ المتبقي للدفع:</span>
+                            <span id="summaryTotalPrice">0 EGP</span>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Notes -->
+                    <div class="form-section-title">6. الشروط والأحكام والتعليمات</div>
+                    <div class="terms-box">
+                        <h4>ملاحظات وشروط الحجز المهمة:</h4>
+                        <ul>
+                            <li>يتم دفع باقي الحساب بعد الانتهاء من العمل مباشرةً.</li>
+                            <li>متابعة العروسة مستمرة حتى لحظة دخولها القاعة.</li>
+                            <li>العربون غير قابل للرد في حالة إلغاء الحجز من طرف العروسة.</li>
+                            <li>يرجى الالتزام بالوقت المحدد لتجنب أي تأخير في الموعد.</li>
+                        </ul>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="termsCheck" onchange="toggleSubmitButton()">
+                            <span>قمت بقراءة كافة الشروط والملاحظات وأوافق عليها *</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="submit-btn" disabled>
+                        تأكيد الحجز والإرسال عبر الواتساب Direct
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 - <strong>OMNIA Mamdouh - Veil Designer</strong></p>
+        <p style="margin-top: 5px; color: var(--text-muted); font-size: 0.8rem;">
+            Designed & Developed by: <strong>ENG / ZIAD MAMDOUH  </strong>
+        </p>
+    </footer>
+
+    <!-- JavaScript Script -->
+    <script>
+        const packagesData = {
+            'vip': { name: 'باقة الـ VIP الشاملة', prices: { 'qena': 2600, 'luxor': 2500, 'hurghada': 3500 }, allowFreeTransfer: false },
+            'wedding_full': { name: 'باقة الزفاف (حجاب كامل)', prices: { 'qena': 1000, 'luxor': 900, 'hurghada': 1500 }, allowFreeTransfer: false },
+            'wedding_half': { name: 'باقة الزفاف (نص حجاب)', prices: { 'qena': 1400, 'luxor': 1100, 'hurghada': 2000 }, allowFreeTransfer: false },
+            'eng_full': { name: 'باقة (خطوبة/حنة/كتب كتاب) حجاب كامل', prices: { 'qena': 500, 'luxor': 500, 'hurghada': null }, allowFreeTransfer: false },
+            'eng_half': { name: 'باقة الخطوبة (نص حجاب)', prices: { 'qena': 700, 'luxor': 600, 'hurghada': null }, allowFreeTransfer: false },
+            'soiree_full': { name: 'باقة سواريه (حجاب كامل)', prices: { 'qena': null, 'luxor': 300, 'hurghada': null }, allowFreeTransfer: true },
+            'soiree_half': { name: 'باقة سواريه (نص حجاب)', prices: { 'qena': 300, 'luxor': 300, 'hurghada': 300 }, allowFreeTransfer: true }
+        };
+
+        const cityTransfers = {
+            'qena': 300,
+            'luxor': 200,
+            'hurghada': 1000
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                splash.style.opacity = '0';
+                splash.style.visibility = 'hidden';
+            }, 2500);
+
+            // Restore theme preferences
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+                document.getElementById('themeBtn').innerText = '🌙';
+            } else {
+                document.getElementById('themeBtn').innerText = '☀️';
+            }
+        });
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const themeBtn = document.getElementById('themeBtn');
+            if (document.body.classList.contains('light-theme')) {
+                themeBtn.innerText = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                themeBtn.innerText = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function switchTab(event, tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.nav-links .nav-btn');
+
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
+        }
+
+        function selectPackageAndBook(packageKey) {
+            const packageSelect = document.getElementById('packageSelect');
+            packageSelect.value = packageKey;
+            
+            calculateTotal();
+
+            const bookingBtn = document.querySelectorAll('.nav-links .nav-btn')[2];
+            switchTab({ currentTarget: bookingBtn }, 'booking');
+        }
+
+        function updateDayName() {
+            const dateInput = document.getElementById('eventDate').value;
+            if (dateInput) {
+                const dateObj = new Date(dateInput);
+                const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+                document.getElementById('eventDay').value = days[dateObj.getDay()];
+            }
+        }
+
+        function calculateTotal() {
+            const cityVal = document.getElementById('citySelect').value;
+            const packageVal = document.getElementById('packageSelect').value;
+            const depositVal = parseFloat(document.getElementById('depositAmount').value) || 0;
+
+            let packageFee = 0;
+            let transferFee = 0;
+
+            if (cityVal) {
+                transferFee = cityTransfers[cityVal] || 0;
+            }
+
+            if (packageVal && cityVal) {
+                const pData = packagesData[packageVal];
+                const priceForCity = pData.prices[cityVal];
+
+                if (priceForCity === null) {
+                    alert('عذراً، هذه الباقة غير متاحة في المدينة المختارة.');
+                    document.getElementById('citySelect').value = '';
+                    document.getElementById('summaryTransferPrice').innerText = '0 EGP';
+                    return;
+                }
+
+                packageFee = priceForCity;
+
+                if (pData.allowFreeTransfer) {
+                    transferFee = 0;
+                }
+            }
+
+            const remainingTotal = (packageFee + transferFee) - depositVal;
+
+            document.getElementById('summaryPackagePrice').innerText = packageFee + ' EGP';
+            document.getElementById('summaryTransferPrice').innerText = (packageVal && packagesData[packageVal].allowFreeTransfer) ? 'مجاناً 🎉' : transferFee + ' EGP';
+            document.getElementById('summaryDepositPrice').innerText = '- ' + depositVal + ' EGP';
+            document.getElementById('summaryTotalPrice').innerText = (remainingTotal > 0 ? remainingTotal : 0) + ' EGP';
+        }
+
+        function toggleSubmitButton() {
+            const termsChecked = document.getElementById('termsCheck').checked;
+            document.getElementById('submitBtn').disabled = !termsChecked;
+        }
+
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+
+            const termsChecked = document.getElementById('termsCheck').checked;
+            if (!termsChecked) {
+                alert('يرجى قراءة والموافقة على الملاحظات والشروط أولاً قبل الإرسال.');
+                return;
+            }
+
+            const targetPhoneNumber = "201069171017";
+
+            const date = document.getElementById('eventDate').value;
+            const day = document.getElementById('eventDay').value;
+            const citySelect = document.getElementById('citySelect');
+            const cityText = citySelect.options[citySelect.selectedIndex].text;
+            const venue = document.getElementById('venue').value;
+            const brideName = document.getElementById('brideName').value;
+            const bridePhone = document.getElementById('bridePhone').value;
+            
+            const makeupArtist = document.getElementById('makeupArtist').value || 'لم يحدد';
+            const photographer = document.getElementById('photographer').value || 'لم يحدد';
+            const videographer = document.getElementById('videographer').value || 'لم يحدد';
+            const dressLocation = document.getElementById('dressLocation').value || 'لم يحدد';
+            const bouquetLocation = document.getElementById('bouquetLocation').value || 'لم يحدد';
+
+            const packageVal = document.getElementById('packageSelect').value;
+            const packageName = packagesData[packageVal].name;
+            const depositVal = document.getElementById('depositAmount').value;
+
+            const packagePrice = document.getElementById('summaryPackagePrice').innerText;
+            const transferPrice = document.getElementById('summaryTransferPrice').innerText;
+            const remainingPrice = document.getElementById('summaryTotalPrice').innerText;
+
+            let message = `*طلب حجز جديد - Veil Designer*%0A%0A`;
+            message += ` *اسم العروسة:* ${brideName}%0A`;
+            message += ` *رقم التواصل:* ${bridePhone}%0A`;
+            message += ` *تاريخ المناسبة:* ${date} (${day})%0A`;
+            message += ` *المدينة:* ${cityText}%0A`;
+            message += ` *مكان التحضير:* ${venue}%0A`;
+            message += ` *الباقة المختارة:* ${packageName}%0A%0A`;
+            message += `--- *فريق العمل والتفاصيل* ---%0A`;
+            message += ` *الميك أب آرتست:* ${makeupArtist}%0A`;
+            message += ` *المصور (Photographer):* ${photographer}%0A`;
+            message += ` *الفيديوجرافي (Videographer):* ${videographer}%0A`;
+            message += ` *مكان الفستان:* ${dressLocation}%0A`;
+            message += ` *مكان البوكيه:* ${bouquetLocation}%0A%0A`;
+            message += `--- *تفاصيل الحساب* ---%0A`;
+            message += ` *سعر الباقة:* ${packagePrice}%0A`;
+            message += ` *رسوم الترانسفير:* ${transferPrice}%0A`;
+            message += ` *العربون المدفوع:* ${depositVal} EGP%0A`;
+            message += ` *المبلغ المتبقي للدفع:* ${remainingPrice}%0A%0A`;
+            message += ` *ملاحظة:* يتم دفع باقي الحساب بعد الانتهاء مباشرة مع متابعة العروسة حتى القاعة.%0A`;
+            message += ` *تم الإطلاع والموافقة على كافة الشروط والملاحظات.*`;
+
+            const whatsappUrl = `https://wa.me/${targetPhoneNumber}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
